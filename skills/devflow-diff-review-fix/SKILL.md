@@ -57,6 +57,8 @@ Give a self-contained chat explanation in source order, one numbered block per o
 
 **Позиция агента:** «Согласен», «Частично согласен», or «Не согласен» with the proposal, plus the recommended action. If only a problem was reported, state whether it is confirmed and identify the solution as your own.
 
+**Оценка по плану (LOC):** Give a per-thread approximate range of lines to add, modify, or delete for the planned solution and related work, separating code, tests, and documents where applicable. Estimate changed lines, not net growth. State `0 LOC` when no file changes are proposed; label shared work and significant uncertainty.
+
 **Исходный текст замечания:** Quote the substantive comment verbatim, preserving code and lists. Quote later clarifications separately with attribution and chronology when they change the request.
 
 **Пояснение замечания:** Explain what the reviewer means and why it matters from their perspective, with a concrete example. Label ambiguity or interpretation; the claim is not automatically established fact.
@@ -64,8 +66,6 @@ Give a self-contained chat explanation in source order, one numbered block per o
 **Что выяснил агент, что предлагает и почему:** Give findings and evidence, the recommended solution or reason to retain the implementation, motivation, material trade-offs, and remaining choices. Include a before/after example; for a rejected proposal, show why it is unnecessary or harmful. Identify necessary follow-through and independent additions. Restating the edit is not a motivation.
 
 **В чём согласен или не согласен:** Explicitly compare the proposals: what matches, what differs, and why. Distinguish agreement with the problem or cause from agreement with the solution. Say when solutions fully match or the reviewer supplied none; necessary follow-through alone is not disagreement. Avoid repeating the investigation.
-
-**Оценка по плану (LOC):** Give a per-thread approximate range of lines to add, modify, or delete for the planned solution and related work, separating code, tests, and documents where applicable. Estimate changed lines, not net growth. State `0 LOC` when no file changes are proposed; label shared work and significant uncertainty.
 
 Keep these fields in chat, not only in the dossier. Both explanation fields need an example; they may use the same scenario. Exact before/after text suffices for small mechanical edits. Label illustrative scenarios rather than presenting them as observed failures. After the blocks, summarize combined scope, uncertainty, completed checks, and planned verification, counting shared changes only once. Apply the authorization checkpoint above.
 
