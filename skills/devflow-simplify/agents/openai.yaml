@@ -1,0 +1,7 @@
+interface:
+  display_name: "Решение — упростить"
+  short_description: "Предложить гипотезы упрощения спеки и плана"
+  default_prompt: "Предложи обоснованные гипотезы упрощения спеки и плана, используя $devflow-simplify."
+
+policy:
+  allow_implicit_invocation: false
