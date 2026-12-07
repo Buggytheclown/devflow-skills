@@ -1,5 +1,5 @@
 ---
-name: devflow-simplify
+name: devflow-plan-simplify
 description: "Explore opportunities to simplify a specification and implementation plan: reuse existing project capabilities, question complexity beyond requirements, and identify requirement changes that enable simpler implementation. Present grounded hypotheses and tradeoffs for the user's decision."
 ---
 
