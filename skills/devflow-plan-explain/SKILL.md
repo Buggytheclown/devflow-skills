@@ -1,5 +1,5 @@
 ---
-name: devflow-explain
+name: devflow-plan-explain
 description: "Prepare a specification and technical plan for human review: explain how the solution works, connect requirements to design decisions, assess implementation complexity, and highlight consequential choices. Use when the user needs to understand what was added, why it is needed, and where to focus attention."
 ---
 

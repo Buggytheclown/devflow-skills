@@ -1,0 +1,7 @@
+interface:
+  display_name: "план - объясни"
+  short_description: "Объяснить требования, решения и сложность реализации"
+  default_prompt: "Подготовь спеку и план к моему ревью, используя $devflow-plan-explain: объясни устройство решения, сложность требований и вопросы, требующие моего внимания."
+
+policy:
+  allow_implicit_invocation: false
