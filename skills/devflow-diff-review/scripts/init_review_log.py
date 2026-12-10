@@ -18,11 +18,11 @@ REVIEWERS = {
     "deployment": ["deployment"],
 }
 PROFILES = {
-    "full": {role: "gpt-6.1-sol" for role in (*REVIEWERS, "validator")},
+    "full": {role: "Sol" for role in (*REVIEWERS, "validator")},
     "light": {
-        "bugs-impl": "gpt-6.1-sol",
-        "docs-tests": "gpt-6.1-terra",
-        "validator": "gpt-6.1-terra",
+        "bugs-impl": "Sol",
+        "docs-tests": "Terra",
+        "validator": "Terra",
     },
 }
 
@@ -36,7 +36,7 @@ def pr_id(value):
 def create_run(config_path, pr, mode="full"):
     if mode not in PROFILES:
         raise ValueError(f"unknown review mode: {mode}")
-    models = PROFILES[mode]
+    model_families = PROFILES[mode]
     config = json.loads(config_path.read_text(encoding="utf-8"))
     root_value = config.get("review_logs_root") if isinstance(config, dict) else None
     if not isinstance(root_value, str) or not root_value.strip():
@@ -93,12 +93,13 @@ def create_run(config_path, pr, mode="full"):
                 "role": role,
                 "lenses": lenses,
                 "agent_id": None,
-                "requested_model": models.get(role),
+                "model_family": model_families.get(role),
+                "requested_model": None,
                 "reported_model": None,
-                "parameters": {"reasoning_effort": "high"} if role in models else {},
+                "parameters": {"reasoning_effort": "high"} if role in model_families else {},
                 "status": (
                     "running" if role == "coordinator"
-                    else "pending" if role in models else "not_requested"
+                    else "pending" if role in model_families else "not_requested"
                 ),
                 "started_at": None,
                 "finished_at": None,
@@ -112,7 +113,7 @@ def create_run(config_path, pr, mode="full"):
             json.dump(metadata, stream, ensure_ascii=False, indent=2)
             stream.write("\n")
         for role, lenses in REVIEWERS.items():
-            status = "pending" if role in models else "not_requested"
+            status = "pending" if role in model_families else "not_requested"
             for lens in lenses:
                 with (run_dir / f"{lens}.md").open("x", encoding="utf-8") as stream:
                     stream.write(f"# {lens}\n\nstatus: {status}\nreviewer: {role}\n")

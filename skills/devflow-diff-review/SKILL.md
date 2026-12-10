@@ -57,7 +57,9 @@ description: "Coordinate independent review passes and a separate validator in f
 | Доставка и окружение | [deployment](lenses/deployment.md) | Sol high | — |
 
 Отдельный валидатор: в `full` — Sol high, в `light` — Terra high.
-Sol — `gpt-6.1-sol`, Terra — `gpt-6.1-terra`; reasoning effort — `high`.
+Для каждой роли выбери актуальную доступную модель указанного семейства
+из списка `spawn_agent`. Передай её ID в `model` с `reasoning_effort: "high"`
+и `fork_turns: "none"`.
 В `light` не назначай исключённые линзы оставшимся агентам.
 
 Эксперимент с отдельными линзами не считается полным ревью.
