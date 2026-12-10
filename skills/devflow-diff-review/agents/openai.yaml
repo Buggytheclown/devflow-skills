@@ -1,5 +1,5 @@
 interface:
-  display_name: "Дифф — проверить"
+  display_name: "Дифф — провести ревью"
   short_description: "Ревью full или light с отдельной валидацией"
   default_prompt: "Проверь изменение, используя $devflow-diff-review."
 

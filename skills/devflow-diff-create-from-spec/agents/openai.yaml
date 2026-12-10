@@ -1,0 +1,7 @@
+interface:
+  display_name: "Дифф — создать по спеке"
+  short_description: "Довести готовую спеку до проверенного локального диффа"
+  default_prompt: "Подготовь локальный дифф по этой спеке с помощью $devflow-diff-create-from-spec и кратко покажи результат каждого шага."
+
+policy:
+  allow_implicit_invocation: false

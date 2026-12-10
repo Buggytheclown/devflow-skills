@@ -1,9 +1,9 @@
 ---
-name: devflow-diff-review-fix
-description: "Process review feedback in an existing Yandex Arcadia/Arcanum PR: analyze and plan, wait for approval of the fix package, check the plan, implement with devflow-make-diff, independently review, and deliver commits and replies while preserving the PR's publication state. Use only when explicitly invoked for the user's own PR; do not use for read-only PR review or merge-conflict resolution."
+name: devflow-diff-fix-review-comments
+description: "Process review feedback in an existing Yandex Arcadia/Arcanum PR: analyze and plan, wait for approval of the fix package, check the plan, implement with devflow-diff-create, independently review, and deliver commits and replies while preserving the PR's publication state. Use only when explicitly invoked for the user's own PR; do not use for read-only PR review or merge-conflict resolution."
 ---
 
-# Devflow Diff Review Fix
+# Дифф — исправить по замечаниям ревью
 
 Help the PR author assess feedback and carry agreed changes through verification and delivery. Treat review comments as hypotheses: independently challenge the problem, its cause, and the proposed solution in the context of the whole PR and relevant codebase. Recommend acceptance, partial acceptance, an alternative, or retaining the implementation as the evidence warrants. Choose investigation methods and scale effort to consequences and uncertainty.
 
@@ -11,7 +11,7 @@ Read and follow each linked devflow skill at its stage, passing the recorded sco
 
 ## Start or resume
 
-Invocation: `$devflow-diff-review-fix <PR_URL_OR_ID>`, optionally `в <TASK_DIR>`.
+Invocation: `$devflow-diff-fix-review-comments <PR_URL_OR_ID>`, optionally `в <TASK_DIR>`.
 
 At the start and on every resume, take a fresh, read-only snapshot of the PR before deciding whether there is work. Record the time, PR ID and status (including conflicts), linked ticket, exact `vcs.from_branch`, head, publication state, latest published diff-set ID (if any), and `auto_merge`. A draft latest diff-set does not by itself mean the PR is unpublished.
 
@@ -35,7 +35,7 @@ Consent persists across stages and interruptions for that package. Do not seek a
 
 After package approval, pause dependent work only for:
 
-- Consequential choices or deviations under `devflow-make-diff`: changes to the agreed result, scope, public contracts, guarantees, accepted risks, or fixed architectural decisions.
+- Consequential choices or deviations under `devflow-diff-create`: changes to the agreed result, scope, public contracts, guarantees, accepted risks, or fixed architectural decisions.
 - **New large or important changes proposed after `devflow-diff-review` that the user has not already approved**, even within the general package scope. Judge importance by consequences, implementation breadth, and effects on behavior, contracts, architecture, data, or reliability, not LOC alone. Validator acceptance establishes a finding; it does not authorize its correction.
 - Ambiguous targets, missing permissions, or unresolved blockers that cannot be resolved within the agreement.
 
@@ -47,7 +47,7 @@ Understand significant consequences before requesting agreement. Check fit with 
 
 Distinguish the reviewer's request, your solution, necessary follow-through, and independent improvements. If requirements of completed tasks change, include the code and checks needed to keep them complete. Identify future tasks that need only updated requirements, without silently implementing them in this PR. Ground compatibility and consumer claims in evidence; distinguish observations, code-based conclusions, and hypothetical risks. Explain the original implementation's motivation when relevant, labeling uncertainty.
 
-Use [devflow-make-plan](../devflow-make-plan/SKILL.md) to produce an executable plan on the current PR revision from the threads, goal, requirements, recommendations, and evidence. Store it in the dossier, keyed by original thread IDs, with related changes, dependencies, intended behavior, properties to preserve, and meaningful checks. Resolve consequential design questions before dependent work. Maintain one plan and include consequences discovered during planning in the explanation below.
+Use [devflow-plan-create](../devflow-plan-create/SKILL.md) to produce an executable plan on the current PR revision from the threads, goal, requirements, recommendations, and evidence. Store it in the dossier, keyed by original thread IDs, with related changes, dependencies, intended behavior, properties to preserve, and meaningful checks. Resolve consequential design questions before dependent work. Maintain one plan and include consequences discovered during planning in the explanation below.
 
 ## Present the package for agreement
 
@@ -71,17 +71,17 @@ Keep these fields in chat, not only in the dossier. Both explanation fields need
 
 ## Check the plan and implement
 
-After approval, incorporate the user's selected scope and corrections into the plan and run [devflow-check-plan](../devflow-check-plan/SKILL.md), including its required independent check. Supply the current revision, threads, decisions, requirements, and evidence. Resolve in-scope findings, amend the plan, and recheck affected decisions; an alternative is not automatically added scope. Record readiness and remaining issues. Apply the authorization rules to consequential choices.
+After approval, incorporate the user's selected scope and corrections into the plan and run [devflow-plan-check](../devflow-plan-check/SKILL.md), including its required independent check. Supply the current revision, threads, decisions, requirements, and evidence. Resolve in-scope findings, amend the plan, and recheck affected decisions; an alternative is not automatically added scope. Record readiness and remaining issues. Apply the authorization rules to consequential choices.
 
 Before editing, reconcile the plan with the PR revision and local state. Record the batch baseline and initial local changes; after rebase or another base change, re-establish the baseline so unrelated upstream changes do not appear as batch fixes or deletions.
 
-Implement through [devflow-make-diff](../devflow-make-diff/SKILL.md), supplying the approved plan, acceptance criteria, plan-check results, and current state. Update progress, run proportionate tests and project checks, and verify the combined behavior and agreed scope. Correct in-scope gaps and report failures and coverage limits honestly.
+Implement through [devflow-diff-create](../devflow-diff-create/SKILL.md), supplying the approved plan, acceptance criteria, plan-check results, and current state. Update progress, run proportionate tests and project checks, and verify the combined behavior and agreed scope. Correct in-scope gaps and report failures and coverage limits honestly.
 
 ## Review once, then correct
 
 Run [devflow-diff-review](../devflow-diff-review/SKILL.md) in `light` mode on the complete implemented batch in the context of the PR. Supply the same snapshot and correct baseline to all participants, with the full batch diff, original threads, approved decisions, plan, relevant contracts, and check results. Follow its independent reviewer and separate validator roles, logging, and reporting requirements. Use its current model assignments; do not replace independent review with implementer self-review or overrule validator findings. Link the journal and result in the dossier and present the required report in chat. Existing issues outside the batch do not automatically expand its scope.
 
-Apply the post-review approval rule to new large or important changes. Implement authorized corrections through `devflow-make-diff`, update the plan, and run affected tests and implementation checks. Preserve unresolved findings as unresolved. Track internal findings by devflow run/candidate IDs; public replies remain tied to original Arcanum threads.
+Apply the post-review approval rule to new large or important changes. Implement authorized corrections through `devflow-diff-create`, update the plan, and run affected tests and implementation checks. Preserve unresolved findings as unresolved. Track internal findings by devflow run/candidate IDs; public replies remain tied to original Arcanum threads.
 
 **One independent review per batch.** Do not run another `devflow-diff-review`, targeted reviewer/validator pass, or additional review stage for the corrections unless the user separately requests it; this overrides the called skill's re-review guidance. Resuming a batch retains its completed review, while a new wave gets its own review. Record the reviewed snapshot separately from the final tested snapshot and explain what changed afterward and how it was checked. No second review is required for delivery; an incomplete initial review, unresolved defects, or missing required implementation checks remain limitations to resolve or explicitly accept.
 

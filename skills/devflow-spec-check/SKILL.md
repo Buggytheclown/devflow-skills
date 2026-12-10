@@ -1,5 +1,5 @@
 ---
-name: devflow-check-spec
+name: devflow-spec-check
 description: "Critically review an existing software specification against the user's problem, scenarios, constraints, and available evidence. Find consequential gaps, contradictions, unsupported assumptions, and opportunities to simplify requirements."
 ---
 

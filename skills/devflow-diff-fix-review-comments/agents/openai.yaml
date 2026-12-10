@@ -1,7 +1,7 @@
 interface:
-  display_name: "дифф - исправить замечания"
+  display_name: "Дифф — исправить по замечаниям ревью"
   short_description: "Разобрать замечания PR и выполнить согласованные исправления"
-  default_prompt: "Используй $devflow-diff-review-fix <PR_URL>."
+  default_prompt: "Используй $devflow-diff-fix-review-comments <PR_URL>."
 
 policy:
   allow_implicit_invocation: false

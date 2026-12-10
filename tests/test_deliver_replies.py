@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/devflow-diff-review-fix/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/devflow-diff-fix-review-comments/scripts"))
 import deliver_replies as delivery
 
 

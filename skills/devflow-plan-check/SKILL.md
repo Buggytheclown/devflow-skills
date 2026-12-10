@@ -1,5 +1,5 @@
 ---
-name: devflow-check-plan
+name: devflow-plan-check
 description: "Review a technical design or implementation plan for feasibility, requirement coverage, unresolved consequential decisions, and simpler reliable alternatives. Identify checks and evidence needed before implementation. Adapted from arc-plan-review."
 ---
 

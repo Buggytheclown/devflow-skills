@@ -1,5 +1,5 @@
 ---
-name: devflow-make-plan
+name: devflow-plan-create
 description: "Develop an implementable technical design and delivery plan from understood requirements. Investigate the existing system, identify and test consequential hypotheses, compare alternatives, and ground the design and delivery steps in evidence."
 ---
 

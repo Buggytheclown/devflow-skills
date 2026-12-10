@@ -1,7 +1,7 @@
 interface:
   display_name: "Спека — проверить"
   short_description: "Проверить полноту и согласованность спецификации"
-  default_prompt: "Проверь спецификацию, используя $devflow-check-spec."
+  default_prompt: "Проверь спецификацию, используя $devflow-spec-check."
 
 policy:
   allow_implicit_invocation: false

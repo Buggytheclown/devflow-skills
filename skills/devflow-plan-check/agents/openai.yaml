@@ -1,7 +1,7 @@
 interface:
   display_name: "План — проверить"
   short_description: "Проверить реализуемость и полноту плана"
-  default_prompt: "Проверь технический план, используя $devflow-check-plan."
+  default_prompt: "Проверь технический план, используя $devflow-plan-check."
 
 policy:
   allow_implicit_invocation: false

@@ -1,5 +1,5 @@
 ---
-name: devflow-make-diff
+name: devflow-diff-create
 description: "Implement an agreed plan or selected scope, resolve local implementation details, handle consequential requirement conflicts, and validate the combined result against the intended outcome."
 ---
 

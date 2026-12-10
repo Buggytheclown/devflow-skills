@@ -1,5 +1,5 @@
 ---
-name: devflow-make-spec
+name: devflow-spec-create
 description: "Help formulate or refine a software specification by investigating the problem, clarifying consequential requirements, and agreeing on observable outcomes."
 ---
 
