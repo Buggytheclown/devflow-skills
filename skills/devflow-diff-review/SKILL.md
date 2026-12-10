@@ -3,7 +3,7 @@ name: devflow-diff-review
 description: "Coordinate independent review passes and a separate validator in full or light mode, distinguish defects from justified improvements, and preserve lens attribution for accepted and rejected findings."
 ---
 
-# Проверить изменение
+# Дифф — провести ревью
 
 Организуй ревью выполнения задачи, поведения, качества решения и готовности
 к внедрению. Результат — обоснованная оценка и существенные замечания пользователю.

@@ -3,7 +3,7 @@ name: devflow-diff-create
 description: "Implement an agreed plan or selected scope, resolve local implementation details, handle consequential requirement conflicts, and validate the combined result against the intended outcome."
 ---
 
-# Реализовать согласованное решение
+# Дифф — создать
 
 Доведи выбранный объём до работающего и проверенного результата, сохраняя
 исходную цель и принятые решения. Последующее ревью не заменяет собственную

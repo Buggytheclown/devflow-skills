@@ -3,7 +3,7 @@ name: devflow-plan-create
 description: "Develop an implementable technical design and delivery plan from understood requirements. Investigate the existing system, identify and test consequential hypotheses, compare alternatives, and ground the design and delivery steps in evidence."
 ---
 
-# Спроектировать решение и реализацию
+# План — создать
 
 Выработай достаточно простое, надёжное и поддерживаемое решение, сохраняющее
 цель, требования и принятые ограничения. Дай понятный обзор архитектуры и план,

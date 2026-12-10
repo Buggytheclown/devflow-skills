@@ -3,7 +3,7 @@ name: devflow-spec-check
 description: "Critically review an existing software specification against the user's problem, scenarios, constraints, and available evidence. Find consequential gaps, contradictions, unsupported assumptions, and opportunities to simplify requirements."
 ---
 
-# Проверить спецификацию
+# Спека — проверить
 
 Установи, приведёт ли выполнение требований к нужному результату и достаточно
 ли определены существенные решения для проектирования. Проверяй глубоко,

@@ -3,7 +3,7 @@ name: devflow-plan-check
 description: "Review a technical design or implementation plan for feasibility, requirement coverage, unresolved consequential decisions, and simpler reliable alternatives. Identify checks and evidence needed before implementation. Adapted from arc-plan-review."
 ---
 
-# Проверить технический план
+# План — проверить
 
 Установи, получится ли по плану нужное поведение, и оспорь существенные решения
 через жизнеспособные альтернативы. Цель — надёжный, достаточно простой

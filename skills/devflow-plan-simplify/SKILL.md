@@ -3,7 +3,7 @@ name: devflow-plan-simplify
 description: "Explore opportunities to simplify a specification and implementation plan: reuse existing project capabilities, question complexity beyond requirements, and identify requirement changes that enable simpler implementation. Present grounded hypotheses and tradeoffs for the user's decision."
 ---
 
-# Найти возможности упростить решение
+# План — упростить
 
 Помоги пользователю выбрать более простое решение задачи. Исследуй спецификацию,
 технический план и существующий проект; предложи гипотезы упрощения с понятными
